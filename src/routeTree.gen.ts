@@ -10,8 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CompareRouteImport } from './routes/compare'
+import { Route as ConformersRouteImport } from './routes/conformers'
+import { Route as DatabaseRouteImport } from './routes/database'
 import { Route as ExplorerRouteImport } from './routes/explorer'
+import { Route as LearnRouteImport } from './routes/learn'
+import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as PropertiesRouteImport } from './routes/properties'
+import { Route as QuizRouteImport } from './routes/quiz'
+import { Route as ReactionsRouteImport } from './routes/reactions'
+import { Route as ReportsRouteImport } from './routes/reports'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as SimilarityRouteImport } from './routes/similarity'
 import { Route as StudioRouteImport } from './routes/studio'
 
 const IndexRoute = IndexRouteImport.update({
@@ -19,14 +29,64 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompareRoute = CompareRouteImport.update({
+  id: '/compare',
+  path: '/compare',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConformersRoute = ConformersRouteImport.update({
+  id: '/conformers',
+  path: '/conformers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DatabaseRoute = DatabaseRouteImport.update({
+  id: '/database',
+  path: '/database',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExplorerRoute = ExplorerRouteImport.update({
   id: '/explorer',
   path: '/explorer',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnRoute = LearnRouteImport.update({
+  id: '/learn',
+  path: '/learn',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PropertiesRoute = PropertiesRouteImport.update({
   id: '/properties',
   path: '/properties',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuizRoute = QuizRouteImport.update({
+  id: '/quiz',
+  path: '/quiz',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReactionsRoute = ReactionsRouteImport.update({
+  id: '/reactions',
+  path: '/reactions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportsRoute = ReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SimilarityRoute = SimilarityRouteImport.update({
+  id: '/similarity',
+  path: '/similarity',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StudioRoute = StudioRouteImport.update({
@@ -37,35 +97,118 @@ const StudioRoute = StudioRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/compare': typeof CompareRoute
+  '/conformers': typeof ConformersRoute
+  '/database': typeof DatabaseRoute
   '/explorer': typeof ExplorerRoute
+  '/learn': typeof LearnRoute
+  '/projects': typeof ProjectsRoute
   '/properties': typeof PropertiesRoute
+  '/quiz': typeof QuizRoute
+  '/reactions': typeof ReactionsRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/similarity': typeof SimilarityRoute
   '/studio': typeof StudioRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/compare': typeof CompareRoute
+  '/conformers': typeof ConformersRoute
+  '/database': typeof DatabaseRoute
   '/explorer': typeof ExplorerRoute
+  '/learn': typeof LearnRoute
+  '/projects': typeof ProjectsRoute
   '/properties': typeof PropertiesRoute
+  '/quiz': typeof QuizRoute
+  '/reactions': typeof ReactionsRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/similarity': typeof SimilarityRoute
   '/studio': typeof StudioRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/compare': typeof CompareRoute
+  '/conformers': typeof ConformersRoute
+  '/database': typeof DatabaseRoute
   '/explorer': typeof ExplorerRoute
+  '/learn': typeof LearnRoute
+  '/projects': typeof ProjectsRoute
   '/properties': typeof PropertiesRoute
+  '/quiz': typeof QuizRoute
+  '/reactions': typeof ReactionsRoute
+  '/reports': typeof ReportsRoute
+  '/settings': typeof SettingsRoute
+  '/similarity': typeof SimilarityRoute
   '/studio': typeof StudioRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/explorer' | '/properties' | '/studio'
+  fullPaths:
+    | '/'
+    | '/compare'
+    | '/conformers'
+    | '/database'
+    | '/explorer'
+    | '/learn'
+    | '/projects'
+    | '/properties'
+    | '/quiz'
+    | '/reactions'
+    | '/reports'
+    | '/settings'
+    | '/similarity'
+    | '/studio'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/explorer' | '/properties' | '/studio'
-  id: '__root__' | '/' | '/explorer' | '/properties' | '/studio'
+  to:
+    | '/'
+    | '/compare'
+    | '/conformers'
+    | '/database'
+    | '/explorer'
+    | '/learn'
+    | '/projects'
+    | '/properties'
+    | '/quiz'
+    | '/reactions'
+    | '/reports'
+    | '/settings'
+    | '/similarity'
+    | '/studio'
+  id:
+    | '__root__'
+    | '/'
+    | '/compare'
+    | '/conformers'
+    | '/database'
+    | '/explorer'
+    | '/learn'
+    | '/projects'
+    | '/properties'
+    | '/quiz'
+    | '/reactions'
+    | '/reports'
+    | '/settings'
+    | '/similarity'
+    | '/studio'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CompareRoute: typeof CompareRoute
+  ConformersRoute: typeof ConformersRoute
+  DatabaseRoute: typeof DatabaseRoute
   ExplorerRoute: typeof ExplorerRoute
+  LearnRoute: typeof LearnRoute
+  ProjectsRoute: typeof ProjectsRoute
   PropertiesRoute: typeof PropertiesRoute
+  QuizRoute: typeof QuizRoute
+  ReactionsRoute: typeof ReactionsRoute
+  ReportsRoute: typeof ReportsRoute
+  SettingsRoute: typeof SettingsRoute
+  SimilarityRoute: typeof SimilarityRoute
   StudioRoute: typeof StudioRoute
 }
 
@@ -78,6 +221,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/compare': {
+      id: '/compare'
+      path: '/compare'
+      fullPath: '/compare'
+      preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conformers': {
+      id: '/conformers'
+      path: '/conformers'
+      fullPath: '/conformers'
+      preLoaderRoute: typeof ConformersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/database': {
+      id: '/database'
+      path: '/database'
+      fullPath: '/database'
+      preLoaderRoute: typeof DatabaseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/explorer': {
       id: '/explorer'
       path: '/explorer'
@@ -85,11 +249,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ExplorerRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn': {
+      id: '/learn'
+      path: '/learn'
+      fullPath: '/learn'
+      preLoaderRoute: typeof LearnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/properties': {
       id: '/properties'
       path: '/properties'
       fullPath: '/properties'
       preLoaderRoute: typeof PropertiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/quiz': {
+      id: '/quiz'
+      path: '/quiz'
+      fullPath: '/quiz'
+      preLoaderRoute: typeof QuizRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reactions': {
+      id: '/reactions'
+      path: '/reactions'
+      fullPath: '/reactions'
+      preLoaderRoute: typeof ReactionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reports': {
+      id: '/reports'
+      path: '/reports'
+      fullPath: '/reports'
+      preLoaderRoute: typeof ReportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/similarity': {
+      id: '/similarity'
+      path: '/similarity'
+      fullPath: '/similarity'
+      preLoaderRoute: typeof SimilarityRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/studio': {
@@ -104,8 +317,18 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CompareRoute: CompareRoute,
+  ConformersRoute: ConformersRoute,
+  DatabaseRoute: DatabaseRoute,
   ExplorerRoute: ExplorerRoute,
+  LearnRoute: LearnRoute,
+  ProjectsRoute: ProjectsRoute,
   PropertiesRoute: PropertiesRoute,
+  QuizRoute: QuizRoute,
+  ReactionsRoute: ReactionsRoute,
+  ReportsRoute: ReportsRoute,
+  SettingsRoute: SettingsRoute,
+  SimilarityRoute: SimilarityRoute,
   StudioRoute: StudioRoute,
 }
 export const routeTree = rootRouteImport
