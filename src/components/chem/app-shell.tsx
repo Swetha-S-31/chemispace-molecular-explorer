@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
-  Atom,
   BarChart3,
   BookOpen,
   Box,
@@ -77,7 +76,11 @@ export function AppShell({ children }: { children: ReactNode }) {
         }`}
       >
         <div className="flex h-14 items-center gap-2 border-b border-sidebar-border px-4">
-          <Atom className="h-5 w-5 text-primary" />
+          <img
+            src={logo.url}
+            alt="SRM logo"
+            className="h-8 w-8 shrink-0 rounded-md border border-sidebar-border bg-card object-contain p-0.5"
+          />
           {!collapsed && <span className="font-semibold tracking-tight">ChemiSpace</span>}
           <button
             onClick={() => setCollapsed((c) => !c)}
@@ -102,7 +105,11 @@ export function AppShell({ children }: { children: ReactNode }) {
           <button onClick={() => setOpen(true)} aria-label="Open menu">
             <Menu className="h-5 w-5" />
           </button>
-          <Atom className="h-5 w-5 text-primary" />
+          <img
+            src={logo.url}
+            alt="SRM logo"
+            className="h-8 w-8 shrink-0 rounded-md border border-border bg-card object-contain p-0.5"
+          />
           <span className="font-semibold">ChemiSpace</span>
         </header>
         {open && (
@@ -119,11 +126,6 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           </div>
         )}
-        <img
-          src={logo.url}
-          alt="SRM logo"
-          className="fixed right-3 top-3 z-50 h-9 w-auto rounded bg-card p-0.5 shadow md:right-5 md:top-4 md:h-11"
-        />
         <main className="mx-auto w-full max-w-7xl flex-1 p-4 md:p-8">{children}</main>
       </div>
     </div>
