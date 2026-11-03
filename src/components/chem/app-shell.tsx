@@ -21,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import { useStore } from "@/lib/store";
+import logo from "@/assets/srm_logo.jpeg.asset.json";
 
 export const NAV = [
   { to: "/", label: "Overview", icon: LayoutDashboard },
@@ -118,6 +119,11 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           </div>
         )}
+        <img
+          src={logo.url}
+          alt="SRM logo"
+          className="fixed right-3 top-3 z-50 h-9 w-auto rounded bg-card p-0.5 shadow md:right-5 md:top-4 md:h-11"
+        />
         <main className="mx-auto w-full max-w-7xl flex-1 p-4 md:p-8">{children}</main>
       </div>
     </div>

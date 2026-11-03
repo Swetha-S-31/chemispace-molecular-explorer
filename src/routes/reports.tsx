@@ -34,6 +34,7 @@ function Reports() {
 
   const json = () => ({
     label,
+    student: { name: author || null, roll_no: reg || null },
     generated: new Date().toISOString(),
     software: { rdkit: analysis!.rdkitVersion, app: "ChemiSpace 1.0" },
     methods: "All descriptors computed with RDKit MinimalLib; fingerprints Morgan r=2, 2048 bits.",
@@ -63,7 +64,7 @@ function Reports() {
       let y = 50;
       doc.setFontSize(18).text("ChemiSpace Molecular Report", 40, y);
       doc.setFontSize(9).setTextColor(110).text(`Generated ${new Date().toLocaleString()} · RDKit ${a.rdkitVersion}`, 40, (y += 16));
-      if (author) doc.text(`Prepared by: ${author}${reg ? ` (${reg})` : ""}`, 40, (y += 12));
+      if (author || reg) doc.text(`Name: ${author}${reg ? `   Roll No.: ${reg}` : ""}`, 40, (y += 12));
       doc.setTextColor(0).setFontSize(13).text(mols[k].name || a.formula, 40, (y += 24));
       const png = await svgToPng(molSvg(rd, a.input, { width: 400, height: 300 })!, 400, 300);
       doc.addImage(png, "PNG", 40, (y += 10), 240, 180);
@@ -120,8 +121,8 @@ function Reports() {
           </div>
           <div className="space-y-4">
             <div className="panel grid gap-2 p-4 sm:grid-cols-2">
-              <Input placeholder="Author / student name (optional)" value={author} onChange={(e) => setAuthor(e.target.value)} />
-              <Input placeholder="Registration number (optional)" value={reg} onChange={(e) => setReg(e.target.value)} />
+              <Input placeholder="Your name" value={author} onChange={(e) => setAuthor(e.target.value)} />
+              <Input placeholder="Roll number" value={reg} onChange={(e) => setReg(e.target.value)} />
             </div>
             <div className="panel flex flex-wrap gap-2 p-4">
               <Button onClick={() => pdf(false)}>

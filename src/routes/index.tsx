@@ -103,6 +103,11 @@ function Dashboard() {
           </Link>
         ))}
       </section>
+
+      <footer className="border-t border-border pt-6 text-center text-sm text-muted-foreground">
+        This website was created by <span className="font-medium text-foreground">Hari Hareshwar</span> and{" "}
+        <span className="font-medium text-foreground">Swetha</span>.
+      </footer>
     </div>
   );
 }
