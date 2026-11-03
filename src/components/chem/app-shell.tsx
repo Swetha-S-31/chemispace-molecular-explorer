@@ -79,7 +79,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           <img
             src={logo.url}
             alt="SRM logo"
-            className="h-8 w-8 shrink-0 rounded-md border border-sidebar-border bg-card object-contain p-0.5"
+            className={`shrink-0 rounded-md border border-sidebar-border bg-card p-0.5 ${
+              collapsed ? "h-8 w-8 object-cover object-center" : "h-8 w-16 object-contain"
+            }`}
           />
           {!collapsed && <span className="font-semibold tracking-tight">ChemiSpace</span>}
           <button
@@ -108,7 +110,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <img
             src={logo.url}
             alt="SRM logo"
-            className="h-8 w-8 shrink-0 rounded-md border border-border bg-card object-contain p-0.5"
+            className="h-8 w-16 shrink-0 rounded-md border border-border bg-card object-contain p-0.5"
           />
           <span className="font-semibold">ChemiSpace</span>
         </header>
@@ -121,7 +123,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                   <img
                     src={logo.url}
                     alt="SRM logo"
-                    className="h-8 w-8 shrink-0 rounded-md border border-sidebar-border bg-card object-contain p-0.5"
+                    className="h-8 w-16 shrink-0 rounded-md border border-sidebar-border bg-card object-contain p-0.5"
                   />
                   <span className="font-semibold">ChemiSpace</span>
                 </span>
