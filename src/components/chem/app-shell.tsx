@@ -75,18 +75,22 @@ export function AppShell({ children }: { children: ReactNode }) {
           collapsed ? "w-16" : "w-64"
         }`}
       >
-        <div className="flex h-14 items-center gap-2 border-b border-sidebar-border px-4">
+        <div
+          className={`flex h-14 border-b border-sidebar-border ${
+            collapsed ? "flex-col items-center justify-center gap-0.5 px-1" : "items-center gap-2 px-4"
+          }`}
+        >
           <img
             src={logo.url}
             alt="SRM logo"
-            className={`shrink-0 rounded-md border border-sidebar-border bg-card p-0.5 ${
-              collapsed ? "h-8 w-8 object-cover object-center" : "h-8 w-16 object-contain"
+            className={`shrink-0 rounded-md border border-sidebar-border bg-card object-contain p-0.5 ${
+              collapsed ? "h-6 w-12" : "h-8 w-16"
             }`}
           />
           {!collapsed && <span className="font-semibold tracking-tight">ChemiSpace</span>}
           <button
             onClick={() => setCollapsed((c) => !c)}
-            className="ml-auto rounded p-1 text-muted-foreground hover:text-foreground"
+            className={`rounded p-1 text-muted-foreground hover:text-foreground ${collapsed ? "" : "ml-auto"}`}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             <ChevronsLeft className={`h-4 w-4 transition-transform ${collapsed ? "rotate-180" : ""}`} />
