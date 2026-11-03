@@ -34,6 +34,7 @@ function Reports() {
 
   const json = () => ({
     label,
+    student: { name: author || null, roll_no: reg || null },
     generated: new Date().toISOString(),
     software: { rdkit: analysis!.rdkitVersion, app: "ChemiSpace 1.0" },
     methods: "All descriptors computed with RDKit MinimalLib; fingerprints Morgan r=2, 2048 bits.",
