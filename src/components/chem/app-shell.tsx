@@ -1,7 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import {
-  Atom,
   BarChart3,
   BookOpen,
   Box,
@@ -76,12 +75,22 @@ export function AppShell({ children }: { children: ReactNode }) {
           collapsed ? "w-16" : "w-64"
         }`}
       >
-        <div className="flex h-14 items-center gap-2 border-b border-sidebar-border px-4">
-          <Atom className="h-5 w-5 text-primary" />
+        <div
+          className={`flex h-14 border-b border-sidebar-border ${
+            collapsed ? "flex-col items-center justify-center gap-0.5 px-1" : "items-center gap-2 px-4"
+          }`}
+        >
+          <img
+            src={logo.url}
+            alt="SRM logo"
+            className={`shrink-0 rounded-md border border-sidebar-border bg-card object-contain p-0.5 ${
+              collapsed ? "h-6 w-12" : "h-8 w-16"
+            }`}
+          />
           {!collapsed && <span className="font-semibold tracking-tight">ChemiSpace</span>}
           <button
             onClick={() => setCollapsed((c) => !c)}
-            className="ml-auto rounded p-1 text-muted-foreground hover:text-foreground"
+            className={`rounded p-1 text-muted-foreground hover:text-foreground ${collapsed ? "" : "ml-auto"}`}
             aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           >
             <ChevronsLeft className={`h-4 w-4 transition-transform ${collapsed ? "rotate-180" : ""}`} />
@@ -102,7 +111,11 @@ export function AppShell({ children }: { children: ReactNode }) {
           <button onClick={() => setOpen(true)} aria-label="Open menu">
             <Menu className="h-5 w-5" />
           </button>
-          <Atom className="h-5 w-5 text-primary" />
+          <img
+            src={logo.url}
+            alt="SRM logo"
+            className="h-8 w-16 shrink-0 rounded-md border border-border bg-card object-contain p-0.5"
+          />
           <span className="font-semibold">ChemiSpace</span>
         </header>
         {open && (
@@ -110,7 +123,14 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="absolute inset-0 bg-background/80" onClick={() => setOpen(false)} />
             <div className="absolute inset-y-0 left-0 w-72 overflow-y-auto border-r border-sidebar-border bg-sidebar">
               <div className="flex h-14 items-center justify-between px-4">
-                <span className="font-semibold">ChemiSpace</span>
+                <span className="flex items-center gap-2">
+                  <img
+                    src={logo.url}
+                    alt="SRM logo"
+                    className="h-8 w-16 shrink-0 rounded-md border border-sidebar-border bg-card object-contain p-0.5"
+                  />
+                  <span className="font-semibold">ChemiSpace</span>
+                </span>
                 <button onClick={() => setOpen(false)} aria-label="Close menu">
                   <X className="h-5 w-5" />
                 </button>
@@ -119,11 +139,6 @@ export function AppShell({ children }: { children: ReactNode }) {
             </div>
           </div>
         )}
-        <img
-          src={logo.url}
-          alt="SRM logo"
-          className="fixed right-3 top-3 z-50 h-9 w-auto rounded bg-card p-0.5 shadow md:right-5 md:top-4 md:h-11"
-        />
         <main className="mx-auto w-full max-w-7xl flex-1 p-4 md:p-8">{children}</main>
       </div>
     </div>
