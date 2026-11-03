@@ -117,7 +117,14 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="absolute inset-0 bg-background/80" onClick={() => setOpen(false)} />
             <div className="absolute inset-y-0 left-0 w-72 overflow-y-auto border-r border-sidebar-border bg-sidebar">
               <div className="flex h-14 items-center justify-between px-4">
-                <span className="font-semibold">ChemiSpace</span>
+                <span className="flex items-center gap-2">
+                  <img
+                    src={logo.url}
+                    alt="SRM logo"
+                    className="h-8 w-8 shrink-0 rounded-md border border-sidebar-border bg-card object-contain p-0.5"
+                  />
+                  <span className="font-semibold">ChemiSpace</span>
+                </span>
                 <button onClick={() => setOpen(false)} aria-label="Close menu">
                   <X className="h-5 w-5" />
                 </button>
